@@ -1,0 +1,48 @@
+{
+  "written_utc": "2026-12-06T05:06:19.162464+00:00",
+  "source": "https://github.com/sola-st/ChangeGuard",
+  "revision": "058c40fc1b4e12a968180a004f65100504b7205a",
+  "license": "repository MIT; underlying function provenance retained; no source redistribution in submission ZIP",
+  "design": "locked external-corpus repository transfer; local dataset rows not inspected before this protocol; aggregate paper counts and illustrative published examples were known",
+  "target": "author-provided human annotation: semantics-changing=1 preserving=0; unclear excluded, never replaced with tool outputs or commit-message guesses",
+  "scope": "separate task; no pooling with verdict transitions, bounded witnesses or SWE resolution; not zero-shot CodeNet classification",
+  "eligibility": "both original function sources present, dedented Python3 parse succeeds and both static extractors available; common eligible rows for all arms; all exclusions retained",
+  "gate": "Source eligibility: at least150 pairs and5 repositories before fitting; global class support20 each checked only after frozen outer predictions. Any outer-train with fewer10/class or60 total uses documented prior-only fallback for all arms.",
+  "grouping": "leave one repository out; purge exact or identifier-masked token endpoint and duplicate edit overlaps from training against held-out repo; same purging in inner folds; commit identities never cross repo splits; audit normalized-clone limitations",
+  "arms": [
+    "length",
+    "edited_tokens",
+    "original",
+    "original_roles",
+    "l5",
+    "tokens_original",
+    "tokens_original_roles"
+  ],
+  "primary_contrasts": [
+    [
+      "original_roles",
+      "original"
+    ],
+    [
+      "tokens_original_roles",
+      "tokens_original"
+    ],
+    [
+      "tokens_original_roles",
+      "edited_tokens"
+    ]
+  ],
+  "learner": "unweighted multinomial/binary logistic lbfgs tol1e-4 max_iter10000; C[0.1,1], chosen by mean fixed-two-class validation macroF1 in3-fold GroupKFold on outer-training repos; refit on outer-train; explicit prior fallback for single-class inner train; no tuning on held-out outcomes",
+  "preprocessing": "all vocabularies/scales fitted in each training fold only; edited-token TFIDF min_df1 max25000 token ngrams1-2 suitable for small dataset; no sparse densification; dense blocks standardized; length before/after/difference token counts",
+  "primary_metrics": "equal-repository mean binary macroF1, accuracy and logloss nats; AUC and AP only in both-class held-out repositories; per-repo class support and probability validity; no pooling cross-fit AUC as primary",
+  "uncertainty": "10000 paired repo resamples, conditional on fitted models; seed125611; only10 or fewer repositories so scope narrow",
+  "prediction_freeze": "serialize each held-out probability matrix before reading its labels for scoring; source JSON parsed but label fields isolated in accessor; final full support/exclusion metadata after frozen models",
+  "annotation_provenance": "use authors released labels; do not assert independent multi-annotator agreement without evidence; not feature-event ground truth",
+  "no_execution": "downloaded natural code only parsed; no installation/execution of downloaded code or model fine tuning",
+  "source_fields": "dedented old_function/new_function raw source, rather than cleaned/instrumented functions",
+  "annotation_vocabulary": {
+    "semantics_changing": 1,
+    "semantics_preserving": 0,
+    "unclear": "excluded by target eligibility"
+  }
+}

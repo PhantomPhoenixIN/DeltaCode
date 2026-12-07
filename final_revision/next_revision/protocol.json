@@ -1,0 +1,31 @@
+{
+  "written_utc": "2026-12-06T03:53:08.815604+00:00",
+  "design": "exploratory extension on previously examined historical data; not preregistered",
+  "seeds": [
+    42,
+    123,
+    2026,
+    3407,
+    7777
+  ],
+  "rows": "all immutable CodeNet cohort rows; historical connected-group split per seed",
+  "eligibility": "no new row exclusions; fail on input or class mismatch",
+  "representations": {
+    "original": "legacy_full 180 dimensions",
+    "original_roles": "legacy_relational; original concatenated with roles",
+    "tokens": "fixed edited-token TFIDF max_features25000 min_df3 ngrams1-2 train-only",
+    "known_context": "joint before-verdict x language one-hot, plus redundant prior one-hot as in existing matched context fits",
+    "encoder": "prespecified existing GraphCodeBERT signed endpoints, 256 token cache"
+  },
+  "fit": "existing multinomial lbfgs C=[0.1,1], tol=1e-4, cold-start limits300,1000,3000,10000; train-only scaling; validation macro-F1 selection",
+  "primary_contrasts": [
+    "known context+original+roles vs context+original",
+    "known context+tokens+original+roles vs context+tokens+original",
+    "code tokens+original+roles vs tokens+original",
+    "code encoder+tokens+L5 vs encoder+tokens"
+  ],
+  "uncertainty": "10000 paired connected-test-group percentile resamples per split conditional on fitted models; descriptive split means; no pooled independent split inference",
+  "benchmark_audit": "reuse fixed template scores; retain positive orientation; within-family AUC only for both-label families; full312 retrieval average repeated renderings/directions within family; fixed tie-averaged ranks",
+  "annotation": "no human labels assumed; fixture-only scorer validation; annotate all edits to detect misses, no corpus prevalence extrapolation",
+  "input_pdf_sha256": "6b7ed10d4e2da1fffdceff901d9a71a9dc7ba420c43b61a1550e4379520d96f2"
+}

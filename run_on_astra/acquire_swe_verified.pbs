@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#PBS -N dc_swe_verified
+#PBS -q cpuq
+#PBS -l select=1:ncpus=1:mem=4gb
+#PBS -l walltime=02:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+exec .venv/bin/python scripts/acquire_swe_verified.py

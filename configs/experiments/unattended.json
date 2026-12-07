@@ -1,0 +1,25 @@
+{
+  "tracked_jobs": {
+    "residual_clone_screen": "92077.hn01",
+    "codenet_regroup_and_five_seeds": "92080.hn01",
+    "codenet_downstream": "92183.hn01",
+    "swe_verified_generator_holdout": "92068.hn01",
+    "gumtree_original_extraction": "92074.hn01"
+  },
+  "artifact_checks": {
+    "residual_clone_screen": "results/codenet_confirmatory/duplicate_audit/summary.json",
+    "codenet_regroup_and_five_seeds": "results/codenet_confirmatory_v2/evaluation.json",
+    "codenet_downstream": "results/codenet_confirmatory_v2/leakage_validation.json",
+    "swe_verified_generator_holdout": "results/swe_lomo/evaluation.json",
+    "gumtree_original_extraction": "results/codenet_confirmatory/gumtree/actions.tsv"
+  },
+  "downstream_plan": "configs/experiments/confirmatory_v2.json",
+  "remaining_research": [
+    "Independent human agreement and extraction accuracy estimates",
+    "Sandboxed authentic execution and benchmark-specific reproduction",
+    "Complete specialized baseline reproduction and externally validated evaluation",
+    "Compatible independently labelled LODO, temporal and project-shift studies beyond the implemented experiments",
+    "Full representation redesign and validation for dependency, type, and API semantics",
+    "Full fixed-compute, equal-dimensionality, SHAP, and cross-domain efficiency analyses"
+  ]
+}

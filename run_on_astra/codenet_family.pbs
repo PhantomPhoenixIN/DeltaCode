@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#PBS -N dc_v2_family
+#PBS -q cpuq
+#PBS -l select=1:ncpus=5:mem=24gb
+#PBS -l walltime=12:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+export PYTHONPATH="$PWD/src"
+export DELTACODE_FAMILY_WORKERS=5
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+exec .venv/bin/python -u -m deltacode.codenet_family >> "logs/codenet_family.${PBS_JOBID}.log" 2>&1

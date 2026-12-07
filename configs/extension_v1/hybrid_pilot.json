@@ -1,0 +1,13 @@
+{
+  "revision": "extension-v1-cached-hybrid-pilot",
+  "sample_seed": 42,
+  "sample_rows": 5000,
+  "split_seeds": [42, 123, 2026, 3407, 7777],
+  "models": ["graphcodebert", "unixcoder"],
+  "tokens": 256,
+  "learner": {"name": "logistic", "C": 0.1},
+  "primary_comparison": "signed frozen embedding plus L5 versus signed frozen embedding, with length and random controls",
+  "scope": "diagnostic subset on identical historical folds",
+  "projection_dimensions": 45,
+  "risk_threshold": "validation 20th confidence percentile with keep-on-tie"
+}

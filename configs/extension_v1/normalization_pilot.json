@@ -1,0 +1,11 @@
+{
+  "revision": "extension-v1-normalization-pilot",
+  "rows": 5000,
+  "sample_seed": 42,
+  "split_seed": 42,
+  "learner": {"name":"logistic","C":0.1},
+  "conditions": ["namespaced_raw", "shared_raw", "legacy_normalized", "shared_relational", "shared_relational_with_residual"],
+  "heldout": "CodeNet problem-disjoint folds, with target language removed from training and validation",
+  "metric": "nine-class macro-F1 and observed target support",
+  "scope": "pilot of fixed projected parser counts and syntactic role cues"
+}

@@ -1,0 +1,8 @@
+{
+  "revision": "tssb-cleaned-statement-profile-1",
+  "stages": [
+    {"name": "tssb-fragment-profile", "kind": "cpu", "cpus": 1, "memory_gb": 4,
+     "wall_hours": 1, "command": [".venv/bin/python", "-m", "deltacode.tssb"],
+     "outputs": ["results/tssb/summary.json", "results/tssb/categories.csv", "results/tssb/observations.csv"]}
+  ]
+}

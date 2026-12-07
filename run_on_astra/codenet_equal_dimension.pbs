@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#PBS -N dc_v2_equal_dim
+#PBS -q cpuq
+#PBS -l select=1:ncpus=4:mem=28gb
+#PBS -l walltime=08:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+export PYTHONPATH="$PWD/src"
+export DELTACODE_DIMENSION_WORKERS=4
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+exec .venv/bin/python -u -m deltacode.codenet_equal_dimension >> "logs/codenet_equal_dimension.${PBS_JOBID}.log" 2>&1

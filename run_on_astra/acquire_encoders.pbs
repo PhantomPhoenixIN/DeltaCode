@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#PBS -N dc_new_encoders
+#PBS -q cpuq
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -l walltime=04:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+exec >>logs/encoder_acquisition.log 2>&1
+.venv/bin/python -m venv .venv-convert310
+.venv-convert310/bin/python -m pip install torch==2.6.0 --extra-index-url https://download.pytorch.org/whl/cpu
+.venv-convert310/bin/python -m pip install 'huggingface-hub==0.29.3' 'safetensors==0.5.3' 'numpy==1.26.4'
+.venv-convert310/bin/python scripts/acquire_encoders.py

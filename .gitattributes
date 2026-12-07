@@ -1,0 +1,4 @@
+*.csv whitespace=cr-at-eol
+*.xlsx binary
+*.npz binary
+*.parquet binary

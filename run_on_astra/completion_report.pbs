@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#PBS -N dc_completion_report
+#PBS -q cpuq
+#PBS -l select=1:ncpus=1:mem=6gb
+#PBS -l walltime=01:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+exec >> "logs/completion_report.${PBS_JOBID}.log" 2>&1
+make paper
+make audit

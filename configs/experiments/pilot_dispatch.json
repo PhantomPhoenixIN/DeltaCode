@@ -1,0 +1,53 @@
+{
+  "revision": "dispatch-validation-2",
+  "stages": [
+    {
+      "name": "codenet-pilot",
+      "kind": "cpu",
+      "cpus": 2,
+      "memory_gb": 8,
+      "wall_hours": 2,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.codenet"
+      ],
+      "outputs": [
+        "results/codenet_pilot/summary.json",
+        "results/codenet_pilot/predictions.csv",
+        "results/codenet_pilot/selection.csv"
+      ]
+    },
+    {
+      "name": "gpu-diagnostic",
+      "kind": "gpu",
+      "cpus": 1,
+      "wall_hours": 1,
+      "attempts": 1,
+      "command": [
+        "/apps/anaconda3/envs/pytorch-cuda/bin/python",
+        "content/files/gpu_diagnostic.py"
+      ],
+      "outputs": [
+        "results/gpu_diagnostic.json"
+      ],
+      "gpus": 2
+    },
+    {
+      "name": "gpu-diagnostic-cpu-eval",
+      "kind": "cpu",
+      "depends_on": [
+        "gpu-diagnostic"
+      ],
+      "cpus": 1,
+      "wall_hours": 1,
+      "command": [
+        ".venv/bin/python",
+        "scripts/check_gpu_receipt.py"
+      ],
+      "outputs": [
+        "results/gpu_diagnostic_cpu_validation.json"
+      ]
+    }
+  ]
+}

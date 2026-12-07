@@ -1,0 +1,18 @@
+{
+  "revision": "extension-v2-direction-grid-1",
+  "status": "exploratory full-cohort reanalysis of previously studied CodeNet v2",
+  "split_seeds": [42, 123, 2026, 3407, 7777],
+  "learner": "logistic",
+  "grid": [{"C": 0.1}, {"C": 1.0}],
+  "new_methods": ["prior", "length", "signed_channels", "relative_signed", "relative_absolute", "gross_channels", "legacy_full_noise"],
+  "archived_methods": ["signed", "absolute", "local", "legacy_full", "legacy_relational", "legacy_dependency"],
+  "contrasts": [
+    ["signed_channels", "signed"], ["relative_signed", "signed"],
+    ["relative_absolute", "absolute"], ["gross_channels", "signed"],
+    ["legacy_relational", "legacy_full_noise"], ["legacy_dependency", "legacy_relational"]
+  ],
+  "noise_seed": 130889,
+  "selection_metric": "validation macro-F1, first configured trial on ties",
+  "bootstrap_replicates": 2000,
+  "scope": "Observed gross channels count unmatched events in the archived alignment. Positive and negative signed channels are a deterministic expansion. Test rows are reused historical folds and support exploratory comparisons only."
+}

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#PBS -N dc_swe_retry
+#PBS -q cpuq
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=08:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+export PYTHONPATH="$PWD/src"
+export DELTACODE_SWE_OUT="$PWD/results/swe_lomo_recovery"
+export DELTACODE_SWE_WORKERS=6
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+exec .venv/bin/python -u -m deltacode.swe_lomo >> "logs/swe_lomo_retry.${PBS_JOBID}.log" 2>&1

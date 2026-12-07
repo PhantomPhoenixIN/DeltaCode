@@ -1,0 +1,13 @@
+{
+  "revision": "extension-v1-authored-arithmetic-2026-12-03",
+  "provenance": "14 historical repository-authored expressions plus 10 new arithmetic or comparison templates",
+  "domain": {"x": [-8, 8], "y": [-8, 8], "inclusive": true},
+  "languages": ["c", "cpp", "java", "python"],
+  "groups": "one authored template per group, all language renderings together",
+  "null": "no improvement in leave-one-template-out ROC-AUC with relational enrichment",
+  "primary_metric": "template-averaged ROC-AUC",
+  "oracle": "independently specified expected output across all 289 integer inputs",
+  "preserving_label": "agreement on the finite domain only",
+  "seed": 42,
+  "learner": "logistic regression C=1 using training-only scaling"
+}

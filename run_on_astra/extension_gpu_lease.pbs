@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#PBS -N DeltaCodeEmbeds
+#PBS -q gpuq
+#PBS -l select=1:ncpus=4:mem=40gb:ngpus=1
+#PBS -l walltime=12:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+exec >>"logs/extension_gpu_lease.${PBS_JOBID}.log" 2>&1
+export PYTHONPATH="$PWD/src" OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+export TOKENIZERS_PARALLELISM=false
+exec .venv-extension-v1/bin/python scripts/extension_gpu_lease.py

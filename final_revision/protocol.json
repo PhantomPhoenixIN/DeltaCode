@@ -1,0 +1,12 @@
+{
+  "frozen_utc": "2026-12-05T06:33:00Z",
+  "scope": "exploratory evaluation on five previously inspected CodeNet splits",
+  "seeds": [42, 123, 2026, 3407, 7777],
+  "smoothing_grid": [0.01, 0.1, 1, 10],
+  "logistic": {"solver": "lbfgs", "C": [0.1, 1], "iterations": [300, 1000, 3000, 10000], "tolerance": 0.0001, "weighting": "none", "select_by": "validation macro-F1 with first grid point on ties"},
+  "lexical": {"max_features": 25000, "min_df": 3, "token_ngrams": [1, 2], "character_ngrams": [3, 5], "select_by": "validation macro-F1 among prespecified representations"},
+  "bootstrap": {"replicates": 10000, "unit": "connected test group", "seed": 125611, "interval": "split-conditional percentile"},
+  "primary_contrasts": [["code", "relational", "original"], ["code", "lexical_original", "lexical_selected"], ["code", "encoder_l5", "encoder"], ["known", "relational", "prior_probability"], ["known", "lexical_original", "lexical_selected"]],
+  "encoder_reference": "GraphCodeBERT at 256 tokens, signed endpoint difference, existing frozen cache",
+  "noise_seed": 84591
+}

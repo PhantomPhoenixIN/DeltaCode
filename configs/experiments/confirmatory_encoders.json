@@ -1,0 +1,250 @@
+{
+  "revision": "codenet-confirmatory-v1",
+  "stages": [
+    {
+      "name": "codenet-confirmatory-cohort",
+      "kind": "cpu",
+      "cpus": 12,
+      "memory_gb": 40,
+      "wall_hours": 12,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.codenet_cohort"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory/cohort.parquet",
+        "results/codenet_confirmatory/cohort.json"
+      ]
+    },
+    {
+      "name": "codenet-confirmatory-evaluation",
+      "kind": "cpu",
+      "cpus": 6,
+      "memory_gb": 24,
+      "wall_hours": 12,
+      "depends_on": [
+        "codenet-confirmatory-cohort"
+      ],
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.codenet_confirm"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory/evaluation.json",
+        "results/codenet_confirmatory/42/complete.json",
+        "results/codenet_confirmatory/42/metrics.csv",
+        "results/codenet_confirmatory/42/selection.csv",
+        "results/codenet_confirmatory/42/predictions.parquet",
+        "results/codenet_confirmatory/42/splits.parquet",
+        "results/codenet_confirmatory/42/directional_bootstrap.csv",
+        "results/codenet_confirmatory/123/complete.json",
+        "results/codenet_confirmatory/123/metrics.csv",
+        "results/codenet_confirmatory/123/selection.csv",
+        "results/codenet_confirmatory/123/predictions.parquet",
+        "results/codenet_confirmatory/123/splits.parquet",
+        "results/codenet_confirmatory/123/directional_bootstrap.csv",
+        "results/codenet_confirmatory/2026/complete.json",
+        "results/codenet_confirmatory/2026/metrics.csv",
+        "results/codenet_confirmatory/2026/selection.csv",
+        "results/codenet_confirmatory/2026/predictions.parquet",
+        "results/codenet_confirmatory/2026/splits.parquet",
+        "results/codenet_confirmatory/2026/directional_bootstrap.csv",
+        "results/codenet_confirmatory/3407/complete.json",
+        "results/codenet_confirmatory/3407/metrics.csv",
+        "results/codenet_confirmatory/3407/selection.csv",
+        "results/codenet_confirmatory/3407/predictions.parquet",
+        "results/codenet_confirmatory/3407/splits.parquet",
+        "results/codenet_confirmatory/3407/directional_bootstrap.csv",
+        "results/codenet_confirmatory/7777/complete.json",
+        "results/codenet_confirmatory/7777/metrics.csv",
+        "results/codenet_confirmatory/7777/selection.csv",
+        "results/codenet_confirmatory/7777/predictions.parquet",
+        "results/codenet_confirmatory/7777/splits.parquet",
+        "results/codenet_confirmatory/7777/directional_bootstrap.csv"
+      ]
+    },
+    {
+      "name": "codenet-confirmatory-codebert",
+      "kind": "gpu",
+      "gpus": 2,
+      "cpus": 4,
+      "memory_gb": 42,
+      "wall_hours": 14,
+      "depends_on": [
+        "codenet-confirmatory-cohort"
+      ],
+      "command": [
+        "bash",
+        "scripts/codebert_workers.sh",
+        "--dataset",
+        "results/codenet_confirmatory/cohort.parquet",
+        "--prefix",
+        "results/codenet_confirmatory/codebert"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory/codebert_256.npz",
+        "results/codenet_confirmatory/codebert_256.json",
+        "results/codenet_confirmatory/codebert_512.npz",
+        "results/codenet_confirmatory/codebert_512.json"
+      ]
+    },
+    {
+      "name": "codenet-confirmatory-neural-evaluation",
+      "kind": "cpu",
+      "cpus": 8,
+      "memory_gb": 60,
+      "wall_hours": 20,
+      "depends_on": [
+        "codenet-confirmatory-codebert",
+        "codenet-confirmatory-evaluation"
+      ],
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.codenet_neural_confirm"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory/codebert_evaluation.json",
+        "results/codenet_confirmatory/codebert_256/metrics.csv",
+        "results/codenet_confirmatory/codebert_512/metrics.csv"
+      ]
+    },
+    {
+      "name": "codenet-confirmatory-graphcodebert",
+      "kind": "gpu",
+      "gpus": 2,
+      "cpus": 4,
+      "memory_gb": 42,
+      "wall_hours": 14,
+      "depends_on": [
+        "codenet-confirmatory-cohort"
+      ],
+      "command": [
+        "bash",
+        "scripts/frozen_encoder_workers.sh",
+        "graphcodebert"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory/graphcodebert_256.npz",
+        "results/codenet_confirmatory/graphcodebert_256.json",
+        "results/codenet_confirmatory/graphcodebert_512.npz",
+        "results/codenet_confirmatory/graphcodebert_512.json"
+      ]
+    },
+    {
+      "name": "codenet-confirmatory-graphcodebert-evaluation",
+      "kind": "cpu",
+      "cpus": 5,
+      "memory_gb": 36,
+      "wall_hours": 20,
+      "depends_on": [
+        "codenet-confirmatory-graphcodebert",
+        "codenet-confirmatory-evaluation"
+      ],
+      "command": [
+        "env",
+        "DELTACODE_ENCODER=graphcodebert",
+        ".venv/bin/python",
+        "-m",
+        "deltacode.codenet_neural_confirm"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory/graphcodebert_evaluation.json",
+        "results/codenet_confirmatory/graphcodebert_256/metrics.csv",
+        "results/codenet_confirmatory/graphcodebert_512/metrics.csv"
+      ]
+    },
+    {
+      "name": "codenet-confirmatory-unixcoder",
+      "kind": "gpu",
+      "gpus": 2,
+      "cpus": 4,
+      "memory_gb": 42,
+      "wall_hours": 14,
+      "depends_on": [
+        "codenet-confirmatory-cohort"
+      ],
+      "command": [
+        "bash",
+        "scripts/frozen_encoder_workers.sh",
+        "unixcoder"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory/unixcoder_256.npz",
+        "results/codenet_confirmatory/unixcoder_256.json",
+        "results/codenet_confirmatory/unixcoder_512.npz",
+        "results/codenet_confirmatory/unixcoder_512.json"
+      ]
+    },
+    {
+      "name": "codenet-confirmatory-unixcoder-evaluation",
+      "kind": "cpu",
+      "cpus": 5,
+      "memory_gb": 36,
+      "wall_hours": 20,
+      "depends_on": [
+        "codenet-confirmatory-unixcoder",
+        "codenet-confirmatory-evaluation"
+      ],
+      "command": [
+        "env",
+        "DELTACODE_ENCODER=unixcoder",
+        ".venv/bin/python",
+        "-m",
+        "deltacode.codenet_neural_confirm"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory/unixcoder_evaluation.json",
+        "results/codenet_confirmatory/unixcoder_256/metrics.csv",
+        "results/codenet_confirmatory/unixcoder_512/metrics.csv"
+      ]
+    },
+    {
+      "name": "codenet-confirmatory-codet5",
+      "kind": "gpu",
+      "gpus": 2,
+      "cpus": 4,
+      "memory_gb": 42,
+      "wall_hours": 14,
+      "depends_on": [
+        "codenet-confirmatory-cohort"
+      ],
+      "command": [
+        "bash",
+        "scripts/frozen_encoder_workers.sh",
+        "codet5"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory/codet5_256.npz",
+        "results/codenet_confirmatory/codet5_256.json",
+        "results/codenet_confirmatory/codet5_512.npz",
+        "results/codenet_confirmatory/codet5_512.json"
+      ]
+    },
+    {
+      "name": "codenet-confirmatory-codet5-evaluation",
+      "kind": "cpu",
+      "cpus": 5,
+      "memory_gb": 36,
+      "wall_hours": 20,
+      "depends_on": [
+        "codenet-confirmatory-codet5",
+        "codenet-confirmatory-evaluation"
+      ],
+      "command": [
+        "env",
+        "DELTACODE_ENCODER=codet5",
+        ".venv/bin/python",
+        "-m",
+        "deltacode.codenet_neural_confirm"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory/codet5_evaluation.json",
+        "results/codenet_confirmatory/codet5_256/metrics.csv",
+        "results/codenet_confirmatory/codet5_512/metrics.csv"
+      ]
+    }
+  ]
+}

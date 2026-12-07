@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+export PYTHONPATH="$PWD/src"
+exec .venv/bin/python -m deltacode.pbs --worker "${DELTACODE_STAGE:?}"

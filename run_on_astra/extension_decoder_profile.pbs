@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#PBS -N dc_qwen_profile
+#PBS -q gpuq
+#PBS -l select=1:ncpus=4:mem=40gb:ngpus=1
+#PBS -l walltime=00:45:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+exec >>"logs/extension_decoder_profile.${PBS_JOBID}.log" 2>&1
+export PYTHONPATH="$PWD/src" OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4
+export TOKENIZERS_PARALLELISM=false
+exec /home/swaminathanj/research_artifacts/NameSem/env/bin/python scripts/extension_decoder_profile.py

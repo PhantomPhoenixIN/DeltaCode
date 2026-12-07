@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#PBS -N dc_quix_execute
+#PBS -q cpuq
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=08:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+export PYTHONPATH="$PWD/src"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+language="${DELTACODE_QUIX_LANGUAGE:?}"
+exec .venv/bin/python -u scripts/quixbugs_execution.py --languages "$language" \
+    >> "logs/quixbugs_execution.$language.${PBS_JOBID}.log" 2>&1

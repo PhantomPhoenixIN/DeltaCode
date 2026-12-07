@@ -1,0 +1,31 @@
+{
+  "revision": "dispatch-validation-1",
+  "stages": [
+    {
+      "name": "quixbugs-retrieval",
+      "kind": "cpu",
+      "cpus": 1,
+      "wall_hours": 1,
+      "command": [".venv/bin/python", "-m", "deltacode.quixbugs", "--output", "results/dispatch_quixbugs"],
+      "outputs": ["results/dispatch_quixbugs/metrics.csv", "results/dispatch_quixbugs/scores.csv", "results/dispatch_quixbugs/paired_bootstrap.csv"]
+    },
+    {
+      "name": "gpu-diagnostic",
+      "kind": "gpu",
+      "cpus": 1,
+      "wall_hours": 1,
+      "attempts": 1,
+      "command": ["/apps/anaconda3/envs/pytorch-cuda/bin/python", "content/files/gpu_diagnostic.py"],
+      "outputs": ["results/gpu_diagnostic.json"]
+    },
+    {
+      "name": "gpu-diagnostic-cpu-eval",
+      "kind": "cpu",
+      "depends_on": ["gpu-diagnostic"],
+      "cpus": 1,
+      "wall_hours": 1,
+      "command": [".venv/bin/python", "scripts/check_gpu_receipt.py"],
+      "outputs": ["results/gpu_diagnostic_cpu_validation.json"]
+    }
+  ]
+}

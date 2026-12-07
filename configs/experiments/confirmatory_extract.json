@@ -1,0 +1,5 @@
+{"revision":"codenet-confirmatory-v1","stages":[
+{"name":"codenet-confirmatory-cohort","kind":"cpu","cpus":12,"memory_gb":40,"wall_hours":12,
+"command":[".venv/bin/python","-m","deltacode.codenet_cohort"],
+"outputs":["results/codenet_confirmatory/cohort.parquet","results/codenet_confirmatory/cohort.json"]}
+]}

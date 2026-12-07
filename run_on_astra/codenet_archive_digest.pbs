@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#PBS -N dc_codenet_digest
+#PBS -q cpuq
+#PBS -l select=1:ncpus=1:mem=2gb
+#PBS -l walltime=02:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+sha256sum /home/swaminathanj/LIV/content/dataset/Project_CodeNet.tar.gz > artifacts/codenet_source_archive.partial
+mv -T artifacts/codenet_source_archive.partial artifacts/codenet_source_archive.sha256

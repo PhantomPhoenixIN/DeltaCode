@@ -1,0 +1,13 @@
+{
+  "status": "confirmatory campaign active",
+  "primary_seeds": [42, 123, 2026, 3407, 7777],
+  "plans": {
+    "pilot": "configs/experiments/pilot_dispatch.json",
+    "baselines": "configs/experiments/confirmatory_v2.json",
+    "ablations": "configs/experiments/confirmatory_v2.json",
+    "tssb": "configs/experiments/tssb_dispatch.json",
+    "experiments": "configs/experiments/confirmatory_v2.json",
+    "generalization": "configs/experiments/confirmatory_v2.json"
+  },
+  "implemented_workflow": ["test", "validate-data", "experiments", "baselines", "paper", "audit"]
+}

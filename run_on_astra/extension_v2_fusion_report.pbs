@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#PBS -N dc_v2f_report
+#PBS -q cpuq
+#PBS -l select=1:ncpus=1:mem=4gb
+#PBS -l walltime=01:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+exec >>"logs/extension_v2_fusion_report.${PBS_JOBID}.log" 2>&1
+export PYTHONPATH="$PWD/src" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+exec .venv-extension-v1/bin/python scripts/extension_v2_fusion_report.py

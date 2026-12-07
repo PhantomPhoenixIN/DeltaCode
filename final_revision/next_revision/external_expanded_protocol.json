@@ -1,0 +1,8 @@
+{
+  "written_utc": "2026-12-06T05:24:12.521542+00:00",
+  "scope": "exploratory regularization sensitivity after examining validation-grid boundary selections; primary locked study unchanged",
+  "rationale": "length and edited_tokens selected C1 upper boundary in all10 training-validation searches; detect search-range dependence without selecting C on test outcomes",
+  "original_protocol_sha256": "c0ee3e63d32cee37ac00430f9f69a8a45d5fcd327c463df611d820614e089ef3",
+  "change": "C grid[0.001,0.01,0.1,1,10,100,1000] for every original arm; all other eligibility, preprocessing, splits, metrics and units unchanged",
+  "reporting": "report all arms and primary contrasts alongside locked results; no selection of a preferred outcome between protocols"
+}

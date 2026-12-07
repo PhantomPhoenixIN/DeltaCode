@@ -1,0 +1,12 @@
+numpy
+pyarrow
+scikit-learn
+tree-sitter
+tree-sitter-python
+tree-sitter-java
+tree-sitter-c
+tree-sitter-cpp
+
+matplotlib
+xgboost-cpu
+lightgbm

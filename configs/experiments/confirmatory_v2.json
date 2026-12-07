@@ -1,0 +1,275 @@
+{
+  "revision": "codenet-confirmatory-v2-merged-near-clone-components",
+  "stages": [
+    {
+      "name": "codenet-v2-leakage-verification",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 6,
+      "wall_hours": 1,
+      "command": [
+        ".venv/bin/python",
+        "scripts/verify_regrouped.py"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory_v2/leakage_validation.json"
+      ]
+    },
+    {
+      "name": "codenet-v2-codebert",
+      "kind": "gpu",
+      "gpus": 2,
+      "cpus": 4,
+      "memory_gb": 42,
+      "wall_hours": 14,
+      "depends_on": [
+        "codenet-v2-leakage-verification"
+      ],
+      "command": [
+        "bash",
+        "scripts/codebert_workers.sh",
+        "--dataset",
+        "results/codenet_confirmatory_v2/cohort.parquet",
+        "--prefix",
+        "results/codenet_confirmatory_v2/codebert"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory_v2/codebert_256.npz",
+        "results/codenet_confirmatory_v2/codebert_256.json",
+        "results/codenet_confirmatory_v2/codebert_512.npz",
+        "results/codenet_confirmatory_v2/codebert_512.json"
+      ]
+    },
+    {
+      "name": "codenet-v2-codebert-eval",
+      "kind": "cpu",
+      "cpus": 5,
+      "memory_gb": 36,
+      "wall_hours": 20,
+      "depends_on": [
+        "codenet-v2-codebert"
+      ],
+      "command": [
+        "env",
+        "DELTACODE_ENCODER=codebert",
+        ".venv/bin/python",
+        "scripts/run_regrouped.py",
+        "codenet_neural_confirm"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory_v2/codebert_evaluation.json",
+        "results/codenet_confirmatory_v2/codebert_256/metrics.csv",
+        "results/codenet_confirmatory_v2/codebert_512/metrics.csv"
+      ]
+    },
+    {
+      "name": "codenet-v2-graphcodebert",
+      "kind": "gpu",
+      "gpus": 2,
+      "cpus": 4,
+      "memory_gb": 42,
+      "wall_hours": 14,
+      "depends_on": [
+        "codenet-v2-leakage-verification"
+      ],
+      "command": [
+        "env",
+        "DELTACODE_RESULT_DIR=results/codenet_confirmatory_v2",
+        "bash",
+        "scripts/frozen_encoder_workers.sh",
+        "graphcodebert"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory_v2/graphcodebert_256.npz",
+        "results/codenet_confirmatory_v2/graphcodebert_256.json",
+        "results/codenet_confirmatory_v2/graphcodebert_512.npz",
+        "results/codenet_confirmatory_v2/graphcodebert_512.json"
+      ]
+    },
+    {
+      "name": "codenet-v2-graphcodebert-eval",
+      "kind": "cpu",
+      "cpus": 5,
+      "memory_gb": 36,
+      "wall_hours": 20,
+      "depends_on": [
+        "codenet-v2-graphcodebert"
+      ],
+      "command": [
+        "env",
+        "DELTACODE_ENCODER=graphcodebert",
+        ".venv/bin/python",
+        "scripts/run_regrouped.py",
+        "codenet_neural_confirm"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory_v2/graphcodebert_evaluation.json",
+        "results/codenet_confirmatory_v2/graphcodebert_256/metrics.csv",
+        "results/codenet_confirmatory_v2/graphcodebert_512/metrics.csv"
+      ]
+    },
+    {
+      "name": "codenet-v2-remaining-encoders",
+      "kind": "gpu",
+      "gpus": 1,
+      "cpus": 2,
+      "memory_gb": 21,
+      "wall_hours": 96,
+      "queue_for_gpu": true,
+      "select_idle_gpu": true,
+      "depends_on": [
+        "codenet-v2-leakage-verification"
+      ],
+      "command": [
+        "env",
+        "DELTACODE_RESULT_DIR=results/codenet_confirmatory_v2",
+        "bash",
+        "scripts/frozen_encoder_lease.sh"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory_v2/unixcoder_256.npz",
+        "results/codenet_confirmatory_v2/unixcoder_256.json",
+        "results/codenet_confirmatory_v2/codet5_256.npz",
+        "results/codenet_confirmatory_v2/codet5_256.json",
+        "results/codenet_confirmatory_v2/unixcoder_512.npz",
+        "results/codenet_confirmatory_v2/unixcoder_512.json",
+        "results/codenet_confirmatory_v2/codet5_512.npz",
+        "results/codenet_confirmatory_v2/codet5_512.json"
+      ]
+    },
+    {
+      "name": "codenet-v2-unixcoder-eval",
+      "kind": "cpu",
+      "cpus": 5,
+      "memory_gb": 36,
+      "wall_hours": 20,
+      "depends_on": [
+        "codenet-v2-remaining-encoders"
+      ],
+      "command": [
+        "env",
+        "DELTACODE_ENCODER=unixcoder",
+        ".venv/bin/python",
+        "scripts/run_regrouped.py",
+        "codenet_neural_confirm"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory_v2/unixcoder_evaluation.json",
+        "results/codenet_confirmatory_v2/unixcoder_256/metrics.csv",
+        "results/codenet_confirmatory_v2/unixcoder_512/metrics.csv"
+      ]
+    },
+    {
+      "name": "codenet-v2-codet5-eval",
+      "kind": "cpu",
+      "cpus": 5,
+      "memory_gb": 36,
+      "wall_hours": 20,
+      "depends_on": [
+        "codenet-v2-remaining-encoders"
+      ],
+      "command": [
+        "env",
+        "DELTACODE_ENCODER=codet5",
+        ".venv/bin/python",
+        "scripts/run_regrouped.py",
+        "codenet_neural_confirm"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory_v2/codet5_evaluation.json",
+        "results/codenet_confirmatory_v2/codet5_256/metrics.csv",
+        "results/codenet_confirmatory_v2/codet5_512/metrics.csv"
+      ]
+    },
+    {
+      "name": "codenet-v2-controls",
+      "kind": "cpu",
+      "cpus": 6,
+      "memory_gb": 32,
+      "wall_hours": 24,
+      "depends_on": [
+        "codenet-v2-leakage-verification"
+      ],
+      "command": [
+        ".venv/bin/python",
+        "scripts/run_regrouped.py",
+        "codenet_controls"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory_v2/controls/complete.json"
+      ]
+    },
+    {
+      "name": "codenet-v2-lexical",
+      "kind": "cpu",
+      "cpus": 3,
+      "memory_gb": 24,
+      "wall_hours": 12,
+      "depends_on": [
+        "codenet-v2-leakage-verification"
+      ],
+      "command": [
+        ".venv/bin/python",
+        "scripts/run_regrouped.py",
+        "codenet_lexical"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory_v2/lexical/complete.json"
+      ]
+    },
+    {
+      "name": "codenet-v2-calibration",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 8,
+      "wall_hours": 8,
+      "depends_on": [
+        "codenet-v2-leakage-verification"
+      ],
+      "command": [
+        ".venv/bin/python",
+        "scripts/run_regrouped.py",
+        "codenet_calibration"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory_v2/calibration/complete.json"
+      ]
+    },
+    {
+      "name": "codenet-v2-gumtree",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 8,
+      "wall_hours": 6,
+      "depends_on": [
+        "codenet-v2-leakage-verification"
+      ],
+      "command": [
+        ".venv/bin/python",
+        "scripts/run_regrouped.py",
+        "gumtree_baseline"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory_v2/gumtree/complete.json"
+      ]
+    },
+    {
+      "name": "codenet-v2-collisions",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 6,
+      "wall_hours": 2,
+      "depends_on": [
+        "codenet-v2-leakage-verification"
+      ],
+      "command": [
+        ".venv/bin/python",
+        "scripts/run_regrouped.py",
+        "codenet_collisions"
+      ],
+      "outputs": [
+        "results/codenet_confirmatory_v2/collisions/complete.json"
+      ]
+    }
+  ]
+}

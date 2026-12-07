@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#PBS -N dc_apr_eval
+#PBS -q cpuq
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -l walltime=04:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+export PYTHONPATH="$PWD/src"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+exec .venv/bin/python -m deltacode.apr_evaluate

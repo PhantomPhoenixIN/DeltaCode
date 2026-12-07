@@ -1,0 +1,10 @@
+{
+  "revision": "extension-v1-authored-retrieval",
+  "input": "results/extension_v1/behavioral.json",
+  "relevance": "same independently authored transformation template rendered in the target language",
+  "index": "all target-language renderings",
+  "methods": ["lexical_counts", "legacy", "relational", "dependency"],
+  "similarity": "cosine; zero when either norm is zero",
+  "ties": "uniform expected rank metrics",
+  "primary_metric": "MRR by ordered language pair"
+}

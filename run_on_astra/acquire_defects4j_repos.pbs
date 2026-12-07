@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#PBS -N deltacode_d4j
+#PBS -q cpuq
+#PBS -l select=1:ncpus=1:mem=4gb
+#PBS -l walltime=03:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+exec bash scripts/acquire_defects4j_repos.sh

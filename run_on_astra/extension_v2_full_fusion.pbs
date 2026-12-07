@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+#PBS -N dc_v2_fusion
+#PBS -q cpuq
+#PBS -l select=1:ncpus=3:mem=12gb
+#PBS -l walltime=08:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+exec >>"logs/extension_v2_fusion.${FUSION_ENCODER:?}.${PBS_JOBID}.log" 2>&1
+export PYTHONPATH="$PWD/src" OMP_NUM_THREADS=3 OPENBLAS_NUM_THREADS=3 MKL_NUM_THREADS=3
+sha256sum -c configs/extension_v2/full_fusion.sha256
+if [[ ${FUSION_BENCHMARK:-0} == 1 ]]; then
+    exec /usr/bin/time -v .venv-extension-v1/bin/python scripts/extension_v2_full_fusion.py "$FUSION_ENCODER" --benchmark
+fi
+exec .venv-extension-v1/bin/python scripts/extension_v2_full_fusion.py "$FUSION_ENCODER"

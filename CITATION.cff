@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Cite this research artifact using the following metadata."
+title: "DeltaCode: An Empirical Study of Information Retention, Predictive Utility, and Representational Limits in Static Program Edits"
+type: software
+authors:
+  - name: "DeltaCode contributors"
+version: "0.1.0"

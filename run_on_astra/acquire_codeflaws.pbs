@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+#PBS -N dc_codeflaws
+#PBS -q cpuq
+#PBS -l select=1:ncpus=1:mem=4gb
+#PBS -l walltime=02:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+exec >> "logs/codeflaws_acquisition.${PBS_JOBID}.log" 2>&1
+prefix="$PWD/content/datasets/releases"
+source_url='https://www.comp.nus.edu.sg/~release/codeflaws/codeflaws.tar.gz'
+archive="$prefix/codeflaws.tar.gz"
+listing="$prefix/codeflaws.members.txt"
+manifest="$PWD/artifacts/codeflaws_archive.sha256"
+mkdir -p "$prefix"
+printf 'job=%s host=%s url=%s archive=%s\n' "$PBS_JOBID" "$(hostname)" "$source_url" "$archive"
+if [[ -s "$manifest" && -s "$listing" ]] && sha256sum -c --quiet "$manifest"; then
+    printf 'RUN_STATUS=SUCCESS checkpoint=%s\n' "$manifest"
+    exit 0
+fi
+if [[ ! -s "$archive" ]]; then
+    curl --fail --show-error --location --retry 3 --connect-timeout 20 \
+        --max-time 4500 --output "$archive.partial" "$source_url"
+    tar -tzf "$archive.partial" > "$listing.partial"
+    mv "$archive.partial" "$archive"
+else
+    tar -tzf "$archive" > "$listing.partial"
+fi
+.venv/bin/python - "$listing.partial" <<'PY'
+from pathlib import Path, PurePosixPath
+import sys
+
+listing = Path(sys.argv[1]).read_text().splitlines()
+paths = [PurePosixPath(item) for item in listing]
+if any(item.is_absolute() or ".." in item.parts for item in paths):
+    raise ValueError("Archive contains unsafe member names")
+counts = sum(item.suffix == ".c" for item in paths)
+if counts < 3902:
+    raise ValueError(f"Unexpected official archive population, found {counts} C files")
+print(f"members={len(listing)} c_files={counts}")
+PY
+mv "$listing.partial" "$listing"
+sha256sum "$archive" "$listing" > "$manifest.partial"
+mv "$manifest.partial" "$manifest"
+printf 'RUN_STATUS=SUCCESS checkpoint=%s\n' "$manifest"

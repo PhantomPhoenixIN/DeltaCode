@@ -1,0 +1,65 @@
+{
+  "host": "cn01",
+  "python": "3.10.9 | packaged by conda-forge | (main, Feb  2 2023, 20:20:04) [GCC 11.3.0]",
+  "executable": "/apps/anaconda3/envs/pytorch-cuda/bin/python",
+  "cpu_affinity_count": 56,
+  "pbs_job": "25561.hn01",
+  "cuda_visible_devices": null,
+  "gpu": {
+    "available": false
+  },
+  "gpu_list": {
+    "available": false
+  },
+  "topology": {
+    "available": false
+  },
+  "cpu": {
+    "exit_status": 0,
+    "stdout": "Architecture:        x86_64\nCPU op-mode(s):      32-bit, 64-bit\nByte Order:          Little Endian\nCPU(s):              56\nOn-line CPU(s) list: 0-55\nThread(s) per core:  1\nCore(s) per socket:  28\nSocket(s):           2\nNUMA node(s):        2\nVendor ID:           GenuineIntel\nCPU family:          6\nModel:               106\nModel name:          Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz\nStepping:            6\nCPU MHz:             2600.002\nCPU max MHz:         2600.0000\nCPU min MHz:         800.0000\nBogoMIPS:            5200.00\nL1d cache:           48K\nL1i cache:           32K\nL2 cache:            1280K\nL3 cache:            43008K\nNUMA node0 CPU(s):   0-27\nNUMA node1 CPU(s):   28-55\nFlags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 invpcid_single ssbd mba ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local split_lock_detect wbnoinvd dtherm arat pln pts avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq la57 rdpid fsrm md_clear pconfig flush_l1d arch_capabilities\n",
+    "stderr": ""
+  },
+  "memory": {
+    "exit_status": 0,
+    "stdout": "              total        used        free      shared  buff/cache   available\nMem:          251Gi        41Gi       156Gi       1.4Gi        52Gi       206Gi\nSwap:         2.0Gi       1.4Gi       612Mi\n",
+    "stderr": "free: /apps/anaconda3/lib/libuuid.so.1: no version information available (required by /lib64/libblkid.so.1)\n"
+  },
+  "disk": {
+    "exit_status": 0,
+    "stdout": "Filesystem                            Size  Used Avail Use% Mounted on\n10.0.4.10@o2ib:10.0.4.11@o2ib:/lfs01  173T   56T  109T  34% /home\n",
+    "stderr": ""
+  },
+  "scheduler": {
+    "exit_status": 0,
+    "stdout": "                                                        mem       ncpus   nmics   ngpus\nvnode           state           njobs   run   susp      f/t        f/t     f/t     f/t   jobs\n--------------- --------------- ------ ----- ------ ------------ ------- ------- ------- -------\ncn01            free                10    10      0  100gb/251gb   24/56     0/0     0/0 92033.hn01,92043.hn01,92006.hn01,92006.hn01,92006.hn01,92007.hn01,92145.hn01,19045.hn01,92210.hn01,92127.hn01\ncn02            job-busy             2     2      0    2gb/251gb    0/56     0/0     0/0 92257.hn01,92242.hn01\ncn03            free                 2     2      0  226gb/251gb    8/56     0/0     0/0 92211.hn01,92256.hn01\ncn04            free                 1     1      0  247gb/251gb    8/56     0/0     0/0 92193.hn01\ncn05            job-busy             1     1      0  187gb/251gb    0/56     0/0     0/0 92243.hn01\ncn06            job-busy             1     1      0  247gb/251gb    0/56     0/0     0/0 92248.hn01\ngpu01           free                 1     1      0  219gb/251gb   24/32     0/0     1/2 92235.hn01\ngpu02           free                 2     2      0   94gb/251gb    8/32     0/0     0/2 92246.hn01,92236.hn01\ngpu03           free                 2     2      0  191gb/251gb   20/32     0/0     0/2 92189.hn01,92249.hn01\n",
+    "stderr": ""
+  },
+  "tools": {
+    "gcc": "/bin/gcc",
+    "g++": "/bin/g++",
+    "clang": null,
+    "llvm-config": null,
+    "make": "/bin/make",
+    "cmake": null,
+    "java": "/bin/java",
+    "mvn": null,
+    "gradle": null,
+    "docker": null,
+    "podman": null,
+    "git": "/bin/git",
+    "git-lfs": null,
+    "qsub": "/opt/pbs/bin/qsub",
+    "sbatch": null
+  },
+  "allocation": {
+    "exit_status": 153,
+    "stdout": "",
+    "stderr": "qstat: Unknown Job Id 25561.hn01\n"
+  },
+  "torch": {
+    "version": "1.13.1",
+    "cuda_build": "11.6",
+    "available": false,
+    "devices": []
+  }
+}

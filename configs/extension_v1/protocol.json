@@ -1,0 +1,13 @@
+{
+  "revision": "extension-v1-static-2026-12-03",
+  "dataset": "results/codenet_confirmatory_v2/cohort.parquet",
+  "seeds": [42, 123, 2026, 3407, 7777],
+  "bootstrap_replicates": 2000,
+  "labels": "deltacode.codenet_confirm.CLASSES",
+  "primary_metric": "fixed nine-class macro-F1",
+  "learners": ["logistic", "histogram", "extra_trees", "mlp"],
+  "representations": ["signed", "absolute", "signed_absolute", "local", "legacy_full", "raw_ast", "l0", "l1", "l2", "l3", "l4", "l5", "legacy_relational", "legacy_dependency"],
+  "contrasts": [["signed", "absolute"], ["legacy_relational", "legacy_full"], ["legacy_dependency", "legacy_relational"]],
+  "protocol_status": "frozen before new held-out evaluation",
+  "test_interpretation": "extension on historical splits, conditional split intervals"
+}

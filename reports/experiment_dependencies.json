@@ -1,0 +1,70 @@
+{
+  "ext-historical-audit": [],
+  "ext-gpu-probe": [],
+  "ext-static": [
+    "ext-historical-audit"
+  ],
+  "ext-collisions": [
+    "ext-static"
+  ],
+  "ext-fit-42-logistic": [
+    "ext-static"
+  ],
+  "ext-fit-42-histogram": [
+    "ext-static"
+  ],
+  "ext-fit-42-extra-trees": [
+    "ext-static"
+  ],
+  "ext-fit-42-mlp": [
+    "ext-static"
+  ],
+  "ext-fit-123-logistic": [
+    "ext-static"
+  ],
+  "ext-fit-123-histogram": [
+    "ext-static"
+  ],
+  "ext-fit-123-extra-trees": [
+    "ext-static"
+  ],
+  "ext-fit-123-mlp": [
+    "ext-static"
+  ],
+  "ext-fit-2026-logistic": [
+    "ext-static"
+  ],
+  "ext-fit-2026-histogram": [
+    "ext-static"
+  ],
+  "ext-fit-2026-extra-trees": [
+    "ext-static"
+  ],
+  "ext-fit-2026-mlp": [
+    "ext-static"
+  ],
+  "ext-fit-3407-logistic": [
+    "ext-static"
+  ],
+  "ext-fit-3407-histogram": [
+    "ext-static"
+  ],
+  "ext-fit-3407-extra-trees": [
+    "ext-static"
+  ],
+  "ext-fit-3407-mlp": [
+    "ext-static"
+  ],
+  "ext-fit-7777-logistic": [
+    "ext-static"
+  ],
+  "ext-fit-7777-histogram": [
+    "ext-static"
+  ],
+  "ext-fit-7777-extra-trees": [
+    "ext-static"
+  ],
+  "ext-fit-7777-mlp": [
+    "ext-static"
+  ]
+}

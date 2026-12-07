@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#PBS -N dc_qwen_pilot
+#PBS -q cpuq
+#PBS -l select=1:ncpus=4:mem=12gb
+#PBS -l walltime=03:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+exec >>"logs/extension_decoder_pilot.${PBS_JOBID}.log" 2>&1
+export PYTHONPATH="$PWD/src" OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4
+for config in configs/extension_v1/gpu_workloads/*.json; do
+    .venv-extension-v1/bin/python -m deltacode.extension_v1.hybrid_pilot --decoder-config "$config"
+done

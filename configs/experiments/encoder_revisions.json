@@ -1,0 +1,5 @@
+{
+  "graphcodebert": {"repository": "microsoft/graphcodebert-base", "revision": "2b0488a7bb0eefc7041f1bb2cad1ab26b0da269d", "mode": "plain_encoder"},
+  "unixcoder": {"repository": "microsoft/unixcoder-base", "revision": "5604afdc964f6c53782a6813140ade5216b99006", "mode": "encoder_only"},
+  "codet5": {"repository": "Salesforce/codet5-small", "revision": "b1ee9570c289f21b5922b9c768a1ce12957bf968", "mode": "t5_encoder"}
+}

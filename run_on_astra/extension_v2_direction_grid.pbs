@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#PBS -N dc_v2_direction
+#PBS -q cpuq
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=02:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+exec >>"logs/extension_v2_direction.${DIRECTION_SEED:?}.${PBS_JOBID}.log" 2>&1
+export PYTHONPATH="$PWD/src" OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2
+sha256sum -c configs/extension_v2/direction_grid.sha256
+exec .venv-extension-v1/bin/python scripts/extension_v2_direction_grid.py "$DIRECTION_SEED"

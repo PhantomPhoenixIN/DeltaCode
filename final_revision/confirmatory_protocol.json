@@ -1,0 +1,15 @@
+{
+  "status": "candidate inventory and feasibility only until separation gates pass",
+  "discovery": "Previously unused CodeNet problems in the original parsed candidate cache",
+  "historical_exclusions": ["codenet_pilot", "codenet_confirmatory", "codenet_confirmatory_v2"],
+  "exclude_publisher_linked_problems": true,
+  "exclude_cross_endpoint_hashes": ["raw", "identifier_normalized"],
+  "exclude_historical_authors": true,
+  "minimum_rows": 2000,
+  "minimum_groups": 25,
+  "minimum_label_support": 20,
+  "prediction_fit": "historical split seed 42 training and validation only",
+  "primary": ["original vs relational", "relational vs control", "lexical vs lexical plus original", "frozen encoder vs frozen encoder plus L5", "prior probability vs known prior plus relational"],
+  "reporting": "Separate from all exploratory CodeNet historical results. Never label a source cohort independent if cross-candidate provenance is unresolved.",
+  "notes": "Historical parsing and eligibility screening accessed raw source metadata. That screening does not by itself establish a test cohort was untouched by prior method development. Do not read candidate verdicts until all label-independent gates pass and predictions have been serialized. Candidate acquisition for unavailable encoder endpoints must use frozen model revisions."
+}

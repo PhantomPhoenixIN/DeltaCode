@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+#PBS -N dc_d4j_tools
+#PBS -q cpuq
+#PBS -l select=1:ncpus=2:mem=12gb
+#PBS -l walltime=08:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+exec >> "logs/defects4j_toolchain.${PBS_JOBID}.log" 2>&1
+revision=8c16da8230843cdc918eaf4ddb449637f02b83c6
+source_tree="$PWD/content/datasets/defects4j"
+workspace="$PWD/cache/defects4j_execution/$revision"
+framework="$workspace/framework-release"
+archive="$PWD/content/datasets/releases/defects4j-repos-v3.zip"
+complete="$workspace/toolchain.sha256"
+mkdir -p "$workspace"
+printf 'job=%s host=%s revision=%s work=%s\n' "$PBS_JOBID" "$(hostname)" "$revision" "$workspace"
+if [[ -s "$complete" ]] && sha256sum -c --quiet "$complete"; then
+    printf 'RUN_STATUS=SUCCESS checkpoint=%s\n' "$complete"
+    exit 0
+fi
+
+if [[ ! -f "$framework/init.sh" ]]; then
+    staging=$(mktemp -d "$workspace/framework.XXXXXXXX")
+    git -C "$source_tree" archive "$revision" | tar -xf - -C "$staging"
+    mv "$staging" "$framework"
+fi
+sha256sum -c artifacts/defects4j_source_archive.sha256
+if [[ ! -f "$framework/project_repos/README" ]]; then
+    staging=$(mktemp -d "$workspace/repos.XXXXXXXX")
+    unzip -q "$archive" -d "$staging"
+    cp -a "$staging/defects4j/project_repos/." "$framework/project_repos/"
+fi
+if [[ ! -f "$framework/project_repos/defects4j-repos-v3.zip" ]]; then
+    cp --reflink=auto "$archive" "$framework/project_repos/defects4j-repos-v3.zip.partial"
+    mv "$framework/project_repos/defects4j-repos-v3.zip.partial" "$framework/project_repos/defects4j-repos-v3.zip"
+fi
+
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk
+export PATH="$JAVA_HOME/bin:/usr/bin:/usr/sbin"
+unset LD_LIBRARY_PATH
+export TZ=America/Los_Angeles
+java -version
+/usr/bin/perl -e 'print "$^V\n"'
+cpanm_release=App-cpanminus-1.7048
+if [[ ! -s "$workspace/$cpanm_release/bin/cpanm" ]]; then
+    curl --fail --location --retry 3 --max-time 120 \
+      "https://cpan.metacpan.org/authors/id/M/MI/MIYAGAWA/$cpanm_release.tar.gz" \
+      -o "$workspace/$cpanm_release.tar.gz.partial"
+    mv "$workspace/$cpanm_release.tar.gz.partial" "$workspace/$cpanm_release.tar.gz"
+    tar -xf "$workspace/$cpanm_release.tar.gz" -C "$workspace"
+fi
+export PERL_CPANM_HOME="$workspace/cpanm-cache"
+export PERL5LIB="$workspace/perl/lib/perl5"
+export MAKEFLAGS=-j2
+(
+  cd "$framework"
+  /usr/bin/perl "$workspace/$cpanm_release/bin/cpanm" \
+      --mirror https://cpan.metacpan.org --mirror-only \
+      --local-lib-contained "$workspace/perl" --installdeps .
+  if [[ ! -f "$workspace/init.ok" ]]; then
+      # Keep the archived source intact and repair downloads in a local copy.
+      awk '
+          /\(timeout 300 curl / {
+              print "        local attempt"
+              print "        for attempt in 1 2 3; do"
+              print "            if /usr/bin/curl --fail --silent --show-error --location --connect-timeout 30 --max-time 900 --remote-time --output \"$BASENAME.partial\" \"$URL\"; then"
+              print "                mv -- \"$BASENAME.partial\" \"$BASENAME\" || print_error_and_exit \"Could not save $BASENAME\""
+              print "                return"
+              print "            fi"
+              print "            sleep \"$((attempt * 5))\""
+              print "        done"
+              print "        print_error_and_exit \"Could not download $URL\""
+              next
+          }
+          { sub(/mkdir "dists"/, "mkdir -p \"dists\""); print }
+      ' init.sh > init.deltacode.sh
+      bash ./init.deltacode.sh
+      printf '%s\n' "$revision" > "$workspace/init.ok.partial"
+      mv "$workspace/init.ok.partial" "$workspace/init.ok"
+  fi
+  /usr/bin/perl framework/bin/defects4j info -p Lang -b 1 > "$workspace/lang-1-info.txt"
+)
+grep -q 'Lang' "$workspace/lang-1-info.txt"
+find "$workspace/perl" -name .packlist -type f -print0 \
+  | sort -z | xargs -0 sha256sum > "$complete.partial"
+sha256sum "$workspace/lang-1-info.txt" "$workspace/$cpanm_release.tar.gz" \
+  "$framework/init.sh" "$framework/major/bin/ant" >> "$complete.partial"
+mv "$complete.partial" "$complete"
+printf 'RUN_STATUS=SUCCESS checkpoint=%s\n' "$complete"

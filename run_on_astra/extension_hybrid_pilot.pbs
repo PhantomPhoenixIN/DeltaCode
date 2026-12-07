@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#PBS -N dc_ext_hyb
+#PBS -q cpuq
+#PBS -l select=1:ncpus=1:mem=10gb
+#PBS -l walltime=03:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+exec >>"logs/extension_v1_hybrid.${PBS_JOBID}.log" 2>&1
+export PYTHONPATH="$PWD/src" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+.venv-extension-v1/bin/python -m deltacode.extension_v1.hybrid_pilot graphcodebert
+.venv-extension-v1/bin/python -m deltacode.extension_v1.hybrid_pilot unixcoder

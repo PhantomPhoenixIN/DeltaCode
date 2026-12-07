@@ -1,0 +1,8 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-7B",
+  "revision": "0396a76181e127dfc13e5c5ec48a8cee09938b02",
+  "sample_rows": 5000,
+  "seed": 42,
+  "max_length": 256,
+  "batch_size": 8
+}

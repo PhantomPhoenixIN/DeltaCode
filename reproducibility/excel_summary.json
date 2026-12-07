@@ -1,0 +1,9 @@
+{
+  "source_files": 6204,
+  "workbooks": 327,
+  "data_rows": 56881869,
+  "seconds": 1666.2009387537837,
+  "prediction_layout": "Prediction sheets join to shared metadata by zero-based case_index. The manifest links every source to both sheets; this removes duplicated sample identifiers without dropping any result.",
+  "binary_cache_policy": "Frozen embedding and large sparse matrix values remain in original lossless formats; each NPZ is catalogued in Excel. Outcome tables, per-example predictions, JSON records and small arrays are exported.",
+  "precision": "Native originals are authoritative; nested JSON retains exact text. Excel numeric cells follow Excel double precision; long text is split losslessly in LongCells."
+}

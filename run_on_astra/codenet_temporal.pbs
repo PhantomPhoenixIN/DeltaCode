@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#PBS -N dc_v2_temporal
+#PBS -q cpuq
+#PBS -l select=1:ncpus=3:mem=16gb
+#PBS -l walltime=06:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+export PYTHONPATH="$PWD/src"
+export DELTACODE_TEMPORAL_WORKERS=3
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+exec .venv/bin/python -u -m deltacode.codenet_temporal >> "logs/codenet_temporal.${PBS_JOBID}.log" 2>&1

@@ -1,0 +1,13 @@
+{
+  "id": "extension-v2-stage-c-direction-pilot",
+  "status": "exploratory engineering pilot on previously used CodeNet v2",
+  "split_seed": 42,
+  "sample_seed": 1138,
+  "train_rows_per_class": 24,
+  "validation_rows_per_class": 12,
+  "partitions": {"train": 0, "validation": 1},
+  "representations": ["signed", "absolute", "legacy_full", "legacy_relational", "legacy_full_noise"],
+  "learner": {"name": "logistic", "C": 0.1, "max_iter": 300},
+  "metrics": ["macro_f1", "log_loss", "collision_entropy_bits", "empirical_accuracy_ceiling"],
+  "gate": "All planned configurations complete on identical validation rows with finite metrics. No test fitting or evaluation, no effect-size threshold and no confirmatory inference."
+}

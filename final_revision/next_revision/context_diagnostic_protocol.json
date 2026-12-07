@@ -1,0 +1,24 @@
+{
+  "written_utc": "2026-12-06T04:52:32.702668+00:00",
+  "type": "authored diagnostic, separate from performance benchmark",
+  "cases": "same call argument permutation under an unchanged helper implementing x+y or x-y",
+  "languages": [
+    "c",
+    "cpp",
+    "java",
+    "python"
+  ],
+  "inputs": "existing fixed367-input domain, reused without selection",
+  "representations": [
+    "legacy",
+    "relational",
+    "l0",
+    "l1",
+    "l2",
+    "l3",
+    "l4",
+    "l5"
+  ],
+  "checks": "sandboxed outputs match separately specified arithmetic references; retain vector equality or inequality as observed; no case filtering",
+  "interpretation": "explanatory unchanged-context sensitivity, not population performance or new independent benchmark families"
+}

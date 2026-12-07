@@ -1,0 +1,25 @@
+{
+  "revision": "codebert-codenet-engineering-pilot-1",
+  "stages": [
+    {
+      "name": "codebert-codenet-embeddings",
+      "kind": "gpu",
+      "gpus": 2,
+      "cpus": 4,
+      "memory_gb": 16,
+      "wall_hours": 2,
+      "command": ["bash", "scripts/codebert_workers.sh"],
+      "outputs": ["results/codebert_pilot_256.json", "results/codebert_pilot_512.json", "results/codebert_pilot_256.npz", "results/codebert_pilot_512.npz"]
+    },
+    {
+      "name": "codebert-codenet-linear-evaluation",
+      "kind": "cpu",
+      "cpus": 4,
+      "memory_gb": 12,
+      "wall_hours": 2,
+      "depends_on": ["codebert-codenet-embeddings"],
+      "command": [".venv/bin/python", "-m", "deltacode.codebert_eval"],
+      "outputs": ["results/codebert_pilot_metrics.csv", "results/codebert_pilot_predictions.csv"]
+    }
+  ]
+}

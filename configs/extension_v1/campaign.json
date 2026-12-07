@@ -1,0 +1,477 @@
+{
+  "revision": "extension-v1-static-2026-12-03",
+  "stages": [
+    {
+      "name": "ext-historical-audit",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 8,
+      "wall_hours": 3,
+      "command": [
+        ".venv/bin/python",
+        "scripts/extension_audit.py"
+      ],
+      "outputs": [
+        "results/extension_v1/historical_audit.json"
+      ],
+      "depends_on": []
+    },
+    {
+      "name": "ext-gpu-probe",
+      "kind": "gpu",
+      "cpus": 1,
+      "memory_gb": 8,
+      "wall_hours": 1,
+      "command": [
+        "/home/swaminathanj/research_artifacts/NameSem/env/bin/python",
+        "scripts/extension_hardware.py",
+        "results/extension_v1/gpu_hardware.json",
+        "--require-gpu"
+      ],
+      "outputs": [
+        "results/extension_v1/gpu_hardware.json"
+      ],
+      "depends_on": [],
+      "gpus": 1,
+      "select_idle_gpu": true
+    },
+    {
+      "name": "ext-static",
+      "kind": "cpu",
+      "cpus": 6,
+      "memory_gb": 18,
+      "wall_hours": 12,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.extract",
+        "--workers",
+        "6"
+      ],
+      "outputs": [
+        "results/extension_v1/static/complete.json"
+      ],
+      "depends_on": [
+        "ext-historical-audit"
+      ]
+    },
+    {
+      "name": "ext-collisions",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 12,
+      "wall_hours": 3,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.design"
+      ],
+      "outputs": [
+        "results/extension_v1/collisions.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-42-logistic",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "42",
+        "logistic"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/42/logistic/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-42-histogram",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "42",
+        "histogram"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/42/histogram/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-42-extra-trees",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "42",
+        "extra_trees"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/42/extra_trees/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-42-mlp",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "42",
+        "mlp"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/42/mlp/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-123-logistic",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "123",
+        "logistic"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/123/logistic/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-123-histogram",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "123",
+        "histogram"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/123/histogram/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-123-extra-trees",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "123",
+        "extra_trees"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/123/extra_trees/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-123-mlp",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "123",
+        "mlp"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/123/mlp/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-2026-logistic",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "2026",
+        "logistic"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/2026/logistic/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-2026-histogram",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "2026",
+        "histogram"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/2026/histogram/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-2026-extra-trees",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "2026",
+        "extra_trees"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/2026/extra_trees/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-2026-mlp",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "2026",
+        "mlp"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/2026/mlp/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-3407-logistic",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "3407",
+        "logistic"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/3407/logistic/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-3407-histogram",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "3407",
+        "histogram"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/3407/histogram/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-3407-extra-trees",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "3407",
+        "extra_trees"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/3407/extra_trees/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-3407-mlp",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "3407",
+        "mlp"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/3407/mlp/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-7777-logistic",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "7777",
+        "logistic"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/7777/logistic/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-7777-histogram",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "7777",
+        "histogram"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/7777/histogram/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-7777-extra-trees",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "7777",
+        "extra_trees"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/7777/extra_trees/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    },
+    {
+      "name": "ext-fit-7777-mlp",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 9,
+      "wall_hours": 10,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "deltacode.extension_v1.evaluate",
+        "7777",
+        "mlp"
+      ],
+      "outputs": [
+        "results/extension_v1/factorial/7777/mlp/complete.json"
+      ],
+      "depends_on": [
+        "ext-static"
+      ]
+    }
+  ]
+}

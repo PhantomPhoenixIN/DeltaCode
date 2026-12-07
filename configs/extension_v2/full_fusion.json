@@ -1,0 +1,13 @@
+{
+  "revision": "extension-v2-full-fusion-1",
+  "scope": "exploratory full CodeNet v2 cohort, five historical grouped folds",
+  "encoders": ["codebert", "graphcodebert", "unixcoder", "codet5"],
+  "tokens": 256,
+  "split_seeds": [42, 123, 2026, 3407, 7777],
+  "learner": "logistic",
+  "grid": [{"C": 0.1}, {"C": 1.0}],
+  "selection_metric": "validation macro-F1 with first candidate on ties",
+  "noise_seed": 47528,
+  "methods": ["neural", "legacy_hybrid", "l5_hybrid", "length_hybrid", "noise_hybrid"],
+  "contrasts": [["legacy_hybrid", "neural"], ["l5_hybrid", "neural"], ["l5_hybrid", "length_hybrid"], ["l5_hybrid", "noise_hybrid"]]
+}

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#PBS -N deltacode_ctl
+#PBS -q cpuq
+#PBS -l select=1:ncpus=1:mem=2gb
+#PBS -l walltime=04:00:00
+set -euo pipefail
+cd /home/swaminathanj/research_artifacts/DeltaCode
+export PYTHONPATH="$PWD/src"
+exec .venv/bin/python -m deltacode.pbs "${DELTACODE_PLAN:?}"

@@ -1,0 +1,9 @@
+{
+  "revision": "pilot-exploratory-ablations-1",
+  "stages": [
+    {"name": "codenet-pilot-ablations", "kind": "cpu", "cpus": 6,
+     "memory_gb": 12, "wall_hours": 2,
+     "command": [".venv/bin/python", "-m", "deltacode.pilot_ablations"],
+     "outputs": ["results/codenet_pilot/exploratory_ablations.csv", "results/codenet_pilot/exploratory_ablations.json"]}
+  ]
+}

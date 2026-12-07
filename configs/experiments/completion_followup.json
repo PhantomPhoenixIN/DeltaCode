@@ -1,0 +1,40 @@
+{
+  "revision": "deltacode-v2-completion-followup",
+  "stages": [
+    {
+      "name": "codenet-v2-paired-efficiency",
+      "kind": "gpu",
+      "gpus": 1,
+      "select_idle_gpu": true,
+      "queue_for_gpu": true,
+      "cpus": 2,
+      "memory_gb": 20,
+      "wall_hours": 2,
+      "command": ["bash", "scripts/codenet_efficiency.sh"],
+      "outputs": ["results/codenet_confirmatory_v2/efficiency/evaluation.json"]
+    },
+    {
+      "name": "annotation-acquire",
+      "kind": "cpu",
+      "cpus": 1,
+      "memory_gb": 8,
+      "wall_hours": 4,
+      "command": [".venv-convert310/bin/python", "-u", "scripts/acquire_annotation_models.py"],
+      "outputs": ["results/annotation_audit/local_models.json"]
+    },
+    {
+      "name": "annotation-offline-consensus",
+      "kind": "gpu",
+      "gpus": 1,
+      "queue_for_gpu": true,
+      "select_idle_gpu": true,
+      "cpus": 2,
+      "memory_gb": 32,
+      "wall_hours": 16,
+      "depends_on": ["annotation-acquire"],
+      "command": ["env", "HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1",
+                  "/home/swaminathanj/research_artifacts/NameSem/env/bin/python", "-u", "scripts/annotation_local.py"],
+      "outputs": ["results/annotation_audit/local_evaluation.json"]
+    }
+  ]
+}
