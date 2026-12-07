@@ -1,0 +1,10 @@
+DeltaCode reproducibility release
+
+This release contains the native result archive (authoritative JSON/CSV/Parquet/JSONL/NPZ records) and the complete Excel export. Archives are split into 1.4 GB parts for GitHub's asset limit. Verify SHA256SUMS before extraction.
+
+Native restore:
+  cat deltacode-native-results.tar.part-* | tar -xpf - -C <destination>
+Excel restore:
+  cat deltacode-excel.tar.part-* | tar -xpf - -C <excel-directory>
+
+The repository deliberately excludes the paper/ directory, manuscript files, PDFs, and internal work logs. Large embedding/sparse matrices remain native NPZ files; their dimensions and hashes are catalogued in Excel. See README.rst and reproducibility/results_inventory.json.
